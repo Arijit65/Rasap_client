@@ -191,6 +191,26 @@ const menuData: MenuSection[] = [
         ],
       },
       {
+        id: "smo",
+        label: "SMO",
+        href: "/smo",
+        icon: BarChart2,
+        children: [
+          {
+            id: "smo-list",
+            label: "SMO List",
+            href: "/smo/list",
+            icon: Users2,
+          },
+          {
+            id: "smo-form",
+            label: "SMO Form",
+            href: "/smo/form",
+            icon: FileText,
+          },
+        ],
+      },
+      {
         id: "organization",
         label: "Organization",
         href: "/organization",

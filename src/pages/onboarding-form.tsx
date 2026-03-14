@@ -10,7 +10,6 @@ import {
 } from '../store/slices/onboardingSlice'
 import { ArrowLeft, Loader2 } from 'lucide-react'
 
-const PACKAGE_TYPES = ['Basic', 'Standard', 'Premium', 'Enterprise']
 const ONBOARDING_STATUSES = ['pending', 'active', 'completed', 'cancelled']
 const SERVICE_PLAN_STATUSES = ['trial', 'active', 'expired', 'suspended']
 const ACCESS_STATUSES = ['granted', 'pending', 'revoked']
@@ -169,7 +168,7 @@ export default function OnboardingFormPage() {
         <section>
           <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wide mb-4">Package & Billing</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <SelectField label="Package Type" name="package_type" value={form.package_type ?? ''} onChange={handleChange} options={PACKAGE_TYPES} />
+            <Field label="Package Type" name="package_type" value={form.package_type ?? ''} onChange={handleChange} placeholder="e.g. Gold, Silver, Custom..." />
             <SelectField label="Customer Type" name="customer_type" value={form.customer_type ?? ''} onChange={handleChange} options={CUSTOMER_TYPES} />
             <Field label="Total Amount (₹)" name="total_amount" type="number" value={String(form.total_amount ?? 0)} onChange={handleChange} />
             <Field label="Paid Amount (₹)" name="paid_amount" type="number" value={String(form.paid_amount ?? 0)} onChange={handleChange} />

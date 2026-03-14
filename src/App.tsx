@@ -25,6 +25,10 @@ import AllsiteSEOSettings from './pages/plugins/allsite-seo/settings'
 import OnboardingListPage from './pages/onboarding-list'
 import OnboardingFormPage from './pages/onboarding-form'
 
+// SMO Pages
+import SmoListPage from './pages/smo-list'
+import SmoFormPage from './pages/smo-form'
+
 export default function App() {
   return (
     <ThemeProvider>
@@ -50,6 +54,9 @@ export default function App() {
               <Route path="/onboarding/list" element={<OnboardingListPage />} />
               <Route path="/onboarding/form" element={<OnboardingFormPage />} />
               <Route path="/onboarding/form/:id" element={<OnboardingFormPage />} />
+              <Route path="/smo/list" element={<SmoListPage />} />
+              <Route path="/smo/form" element={<SmoFormPage />} />
+              <Route path="/smo/form/:id" element={<SmoFormPage />} />
               <Route path="/blank" element={<BlankPage />} />
             </Route>
           </Route>
