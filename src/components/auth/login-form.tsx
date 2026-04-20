@@ -8,8 +8,9 @@ import { Label } from "@/components/ui/label"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Link, useNavigate } from "react-router-dom"
 import { useAppDispatch, useAppSelector } from "@/store/hooks"
-import { loginUser, clearError } from "@/store/slices/authSlice"
-
+import { loginUser, clearError, ROLE_DISPLAY_NAMES, type UserRole } from "@/store/slices/authSlice"
+import { showSuccessToast, showErrorToast } from "@/store/slices/toastSlice"
+import logo from "../../assets/rlogo.png";
 export function LoginForm() {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
@@ -27,7 +28,18 @@ export function LoginForm() {
     dispatch(clearError())
     const result = await dispatch(loginUser({ email: formData.email, password: formData.password }))
     if (loginUser.fulfilled.match(result)) {
+      const user = result.payload.user
+      const roleName = ROLE_DISPLAY_NAMES[user.role as UserRole] || user.role
+      dispatch(showSuccessToast(
+        'Login Successful',
+        `Welcome back, ${user.fullName}! Logged in as ${roleName}.`
+      ))
       navigate("/dashboard-cms")
+    } else {
+      dispatch(showErrorToast(
+        'Login Failed',
+        result.payload as string || 'Invalid credentials. Please try again.'
+      ))
     }
   }
 
@@ -48,8 +60,9 @@ export function LoginForm() {
         <div className="relative z-10 flex flex-col justify-center px-12 text-white">
           {/* Logo */}
           <div className="flex items-center mb-8">
-            <div className="w-12 h-12 bg-[#CA2A2A] rounded-lg flex items-center justify-center mr-4">
-              <span className="text-white font-bold text-xl">R</span>
+            <div className="w-12 h-12 bg-[#CA2A2A/80] rounded-lg flex items-center justify-center mr-4">
+              {/* <span className="text-white font-bold text-xl">R</span> */}
+              <img src={logo}/>
             </div>
             <span className="text-2xl font-bold">Rasap Admin</span>
           </div>
@@ -185,16 +198,16 @@ export function LoginForm() {
               {isLoading ? "Signing in..." : "Sign in"}
             </Button>
 
-            <div className="relative">
+            {/* <div className="relative">
               <div className="absolute inset-0 flex items-center">
                 <div className="w-full border-t border-slate-300" />
               </div>
               <div className="relative flex justify-center text-sm">
                 <span className="px-2 bg-white text-slate-500">OR CONTINUE WITH</span>
               </div>
-            </div>
+            </div> */}
 
-            <div className="grid grid-cols-2 gap-3">
+            {/* <div className="grid grid-cols-2 gap-3">
               <Button variant="outline" type="button" className="w-full bg-transparent">
                 <svg className="w-5 h-5 mr-2" viewBox="0 0 24 24">
                   <path
@@ -220,19 +233,12 @@ export function LoginForm() {
                 <Github className="w-5 h-5 mr-2" />
                 GitHub
               </Button>
-            </div>
+            </div> */}
 
             <div className="text-center">
-              <span className="text-slate-600">Don't have an account? </span>
-              <Link to="/auth/register" className="text-slate-900 hover:text-slate-700 font-medium">
-                Sign up
-              </Link>
-            </div>
-
-            <div className="text-center">
-              <Link to="/dashboard" className="text-sm text-slate-500 hover:text-slate-700">
-                Continue as guest
-              </Link>
+              <span className="text-slate-500 text-sm">
+                Contact your administrator to request access
+              </span>
             </div>
           </form>
         </div>

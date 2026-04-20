@@ -1,7 +1,10 @@
 import type React from "react"
 import { LogOut, MoveUpRight, Settings, CreditCard, FileText } from "lucide-react"
 // Image component replaced with standard <img>
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
+import { useAppDispatch } from "../../store/hooks"
+import { logout } from "../../store/slices/authSlice"
+import { showInfoToast } from "../../store/slices/toastSlice"
 
 interface MenuItem {
   label: string
@@ -31,6 +34,15 @@ export default function Profile01({
   avatar = defaultProfile.avatar,
   subscription = defaultProfile.subscription,
 }: Partial<Profile01Props> = defaultProfile) {
+  const dispatch = useAppDispatch()
+  const navigate = useNavigate()
+
+  const handleLogout = () => {
+    dispatch(logout())
+    dispatch(showInfoToast('Logged Out', 'You have been successfully logged out.'))
+    navigate('/auth/login')
+  }
+
   const menuItems: MenuItem[] = [
     {
       label: "Subscription",
@@ -97,6 +109,7 @@ export default function Profile01({
 
             <button
               type="button"
+              onClick={handleLogout}
               className="w-full flex items-center justify-between p-2 
                                 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 
                                 rounded-lg transition-colors duration-200 group/logout"

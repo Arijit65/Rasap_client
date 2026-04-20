@@ -1,8 +1,6 @@
 import type React from "react"
 import {
-  BarChart2,
   Receipt,
-  Building2,
   CreditCard,
   Folder,
   Wallet,
@@ -14,7 +12,6 @@ import {
   HelpCircle,
   ChevronDown,
   Home,
-  ShoppingCart,
   Package,
   FileText,
   Database,
@@ -26,42 +23,37 @@ import {
   Code,
   Layers,
   Monitor,
-  PieChart,
   TrendingUp,
   Activity,
-  Target,
-  UserPlus,
-  UserX,
+  DollarSign,
+  TrendingDown,
+  Puzzle,
+  Table2,
+  LayoutList,
   Lock,
   Key,
   Eye,
   Bell,
-  MessageSquare,
   Camera,
   Headphones,
   Play,
   Bookmark,
   Tag,
   Search,
-  Filter,
+  Map,
+  Clock,
   Download,
   Upload,
   Edit,
   Plus,
   Minus,
-  Check,
-  Star,
-  Map,
-  Truck,
-  Clock,
-  Timer,
-  DollarSign,
-  TrendingDown,
-  Puzzle,
 } from "lucide-react"
 import { Link } from "react-router-dom"
 import { useState, useEffect } from "react"
 import { cn } from "@/lib/utils"
+import { useAppDispatch, useAppSelector } from "@/store/hooks"
+import { fetchCustomTables } from "@/store/slices/customTablesSlice"
+import { hasTablePermission } from "@/store/slices/authSlice"
 
 type MenuState = "full" | "collapsed" | "hidden"
 
@@ -107,7 +99,7 @@ const menuData: MenuSection[] = [
             id: "analytics",
             label: "Analytics",
             href: "/dashboard/analytics",
-            icon: BarChart2,
+            icon: Activity,
           },
           {
             id: "reports",
@@ -145,227 +137,43 @@ const menuData: MenuSection[] = [
         ],
       },
       {
-        id: "analytics",
-        label: "Analytics",
-        href: "/analytics",
-        icon: BarChart2,
-        children: [
-          {
-            id: "overview",
-            label: "Overview",
-            href: "/analytics/overview",
-            icon: PieChart,
-          },
-          {
-            id: "performance",
-            label: "Performance",
-            href: "/analytics/performance",
-            icon: TrendingUp,
-          },
-          {
-            id: "audience",
-            label: "Audience",
-            href: "/analytics/audience",
-            icon: Target,
-          },
-        ],
-      },
-      {
-        id: "onboarding",
-        label: "Onboarding",
-        href: "/onboarding",
-        icon: UserPlus,
-        children: [
-          {
-            id: "onboarding-list",
-            label: "Onboarding List",
-            href: "/onboarding/list",
-            icon: Users2,
-          },
-          {
-            id: "onboarding-form",
-            label: "Onboarding Form",
-            href: "/onboarding/form",
-            icon: FileText,
-          },
-        ],
-      },
-      {
-        id: "smo",
-        label: "SMO",
-        href: "/smo",
-        icon: BarChart2,
-        children: [
-          {
-            id: "smo-list",
-            label: "SMO List",
-            href: "/smo/list",
-            icon: Users2,
-          },
-          {
-            id: "smo-form",
-            label: "SMO Form",
-            href: "/smo/form",
-            icon: FileText,
-          },
-        ],
-      },
-      {
-        id: "organization",
-        label: "Organization",
-        href: "/organization",
-        icon: Building2,
-      },
-      {
         id: "projects",
         label: "Projects",
         href: "/projects",
         icon: Folder,
         badge: "12",
-      },
-    ],
-  },
-  {
-    id: "ecommerce",
-    label: "E-commerce",
-    items: [
-      {
-        id: "products",
-        label: "Products",
-        href: "/products",
-        icon: Package,
         children: [
           {
-            id: "all-products",
-            label: "All Products",
-            href: "/products/all",
-            icon: Package,
+            id: "projects-dashboard",
+            label: "Dashboard",
+            href: "/projects",
+            icon: Home,
           },
           {
-            id: "categories",
-            label: "Categories",
-            href: "/products/categories",
-            icon: Tag,
-            children: [
-              {
-                id: "electronics",
-                label: "Electronics",
-                href: "/products/categories/electronics",
-                icon: Monitor,
-              },
-              {
-                id: "clothing",
-                label: "Clothing",
-                href: "/products/categories/clothing",
-                icon: ShoppingCart,
-              },
-              {
-                id: "books",
-                label: "Books",
-                href: "/products/categories/books",
-                icon: FileText,
-              },
-            ],
+            id: "projects-list",
+            label: "All Projects",
+            href: "/projects/list",
+            icon: LayoutList,
           },
           {
-            id: "inventory",
-            label: "Inventory",
-            href: "/products/inventory",
-            icon: Database,
+            id: "projects-calendar",
+            label: "Calendar",
+            href: "/projects/calendar",
+            icon: Calendar,
           },
           {
-            id: "reviews",
-            label: "Reviews",
-            href: "/products/reviews",
-            icon: Star,
+            id: "projects-timeline",
+            label: "Timeline",
+            href: "/projects/timeline",
+            icon: Activity,
           },
         ],
       },
       {
-        id: "orders",
-        label: "Orders",
-        href: "/orders",
-        icon: ShoppingCart,
-        badge: "5",
-        children: [
-          {
-            id: "all-orders",
-            label: "All Orders",
-            href: "/orders/all",
-            icon: ShoppingCart,
-          },
-          {
-            id: "pending",
-            label: "Pending",
-            href: "/orders/pending",
-            icon: Clock,
-            badge: "3",
-          },
-          {
-            id: "processing",
-            label: "Processing",
-            href: "/orders/processing",
-            icon: Timer,
-          },
-          {
-            id: "shipped",
-            label: "Shipped",
-            href: "/orders/shipped",
-            icon: Truck,
-          },
-          {
-            id: "delivered",
-            label: "Delivered",
-            href: "/orders/delivered",
-            icon: Check,
-          },
-        ],
-      },
-      {
-        id: "customers",
-        label: "Customers",
-        href: "/customers",
-        icon: Users2,
-        children: [
-          {
-            id: "all-customers",
-            label: "All Customers",
-            href: "/customers/all",
-            icon: Users2,
-          },
-          {
-            id: "segments",
-            label: "Segments",
-            href: "/customers/segments",
-            icon: Filter,
-            children: [
-              {
-                id: "vip",
-                label: "VIP Customers",
-                href: "/customers/segments/vip",
-                icon: Star,
-              },
-              {
-                id: "new",
-                label: "New Customers",
-                href: "/customers/segments/new",
-                icon: UserPlus,
-              },
-              {
-                id: "inactive",
-                label: "Inactive",
-                href: "/customers/segments/inactive",
-                icon: UserX,
-              },
-            ],
-          },
-          {
-            id: "reviews",
-            label: "Customer Reviews",
-            href: "/customers/reviews",
-            icon: MessageSquare,
-          },
-        ],
+        id: "data-tables",
+        label: "Data Tables",
+        href: "/data-tables",
+        icon: Table2,
       },
     ],
   },
@@ -655,6 +463,19 @@ const menuData: MenuSection[] = [
     label: "Tools & Utilities",
     items: [
       {
+        id: "custom-tables",
+        label: "Custom Tables",
+        href: "/admin/tables",
+        icon: Table2,
+        isNew: true,
+      },
+      {
+        id: "user-management",
+        label: "User Management",
+        href: "/admin/users",
+        icon: Users2,
+      },
+      {
         id: "plugins",
         label: "Plugins",
         href: "/plugins",
@@ -758,12 +579,96 @@ const menuData: MenuSection[] = [
 ]
 
 export default function Sidebar() {
+  const dispatch = useAppDispatch()
+  const { tables: customTables } = useAppSelector((state) => state.customTables)
+  const user = useAppSelector((state) => state.auth.user)
+  const isAdmin = user?.role === 'admin'
+
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [menuState, setMenuState] = useState<MenuState>("full")
   const [isHovered, setIsHovered] = useState(false)
   const [previousDesktopState, setPreviousDesktopState] = useState<MenuState>("full")
   const [isMobile, setIsMobile] = useState(false)
   const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set())
+
+  // Fetch custom tables on mount
+  useEffect(() => {
+    dispatch(fetchCustomTables())
+  }, [dispatch])
+
+  // Build dynamic menu data with custom tables
+  let dynamicMenuData = [...menuData]
+
+  // Filter system table items based on user permissions
+  if (!isAdmin && user) {
+    dynamicMenuData = dynamicMenuData.map((section) => {
+      if (section.id === 'overview') {
+        return {
+          ...section,
+          items: section.items.filter((item) => {
+            // Filter onboarding, smo, website based on permissions
+            if (item.id === 'onboarding') {
+              return hasTablePermission(user, 'onboarding_cdr', 'canView')
+            }
+            if (item.id === 'smo') {
+              return hasTablePermission(user, 'smodb_cdr', 'canView')
+            }
+            if (item.id === 'website') {
+              return hasTablePermission(user, 'websitedb', 'canView')
+            }
+            return true
+          }),
+        }
+      }
+      return section
+    })
+  }
+
+  // Add custom tables as a section if there are any active tables the user can access
+  const activeCustomTables = customTables.filter((t) => {
+    if (t.is_archived || !t.is_active) return false
+    // Admin can see all, non-admin must have permission
+    if (isAdmin) return true
+    return hasTablePermission(user, t.name, 'canView')
+  })
+
+  if (activeCustomTables.length > 0) {
+    // Icon mapping for custom tables
+    const iconMap: Record<string, React.ComponentType<any>> = {
+      FileText,
+      Database,
+      Table2,
+      LayoutList,
+    }
+
+    const customTablesSection: MenuSection = {
+      id: "custom-data",
+      label: "Custom Data",
+      items: activeCustomTables.map((table) => ({
+        id: `custom-${table.name}`,
+        label: table.display_name,
+        href: `/custom/${table.name}`,
+        icon: iconMap[table.icon] || FileText,
+        children: [
+          {
+            id: `custom-${table.name}-list`,
+            label: `${table.display_name} List`,
+            href: `/custom/${table.name}/list`,
+            icon: LayoutList,
+          },
+          {
+            id: `custom-${table.name}-form`,
+            label: `New ${table.display_name}`,
+            href: `/custom/${table.name}/form`,
+            icon: Plus,
+          },
+        ],
+      })),
+    }
+
+    // Insert after Overview section (index 0)
+    dynamicMenuData.splice(1, 0, customTablesSection)
+  }
 
   // Cycle through menu states: full -> collapsed -> hidden -> full
   const toggleMenuState = () => {
@@ -864,6 +769,8 @@ export default function Sidebar() {
     const showExpandIcon = hasChildren && showText
 
     const paddingLeft = level === 0 ? "px-3" : level === 1 ? "pl-8 pr-3" : "pl-12 pr-3"
+    
+    const ItemIcon = item.icon || FileText
 
     const content = (
       <div
@@ -882,7 +789,7 @@ export default function Sidebar() {
         }}
         title={menuState === "collapsed" && !isHovered && !isMobile ? item.label : undefined}
       >
-        <item.icon className="h-4 w-4 flex-shrink-0 sidebar-menu-icon" />
+        <ItemIcon className="h-4 w-4 flex-shrink-0 sidebar-menu-icon" />
 
         {showText && (
           <>
@@ -964,13 +871,11 @@ export default function Sidebar() {
             {/* Header */}
             <div className="h-16 px-3 flex items-center border-b border-gray-200 dark:border-[#1F1F23]">
               <Link
-                to="https://cmsfullform.com/"
-                target="_blank"
-                rel="noopener noreferrer"
+                to="/"
                 className="flex items-center gap-3 w-full"
               >
                 <img
-                  src="https://cmsfullform.com/themes/cmsfullform/Backend/Assets/favicon/apple-icon-60x60.png"
+                  src="/src/assets/rlogo.png"
                   alt="Rasap Admin"
                   width={32}
                   height={32}
@@ -990,8 +895,8 @@ export default function Sidebar() {
               }}
             >
               <div className="space-y-6">
-                {menuData.map((section) => (
-                  <div key={section.id}>
+                {dynamicMenuData.map((section) => (
+                  <div key={section.id} className="relative">
                     <div className="px-3 mb-2 text-xs font-semibold uppercase tracking-wider sidebar-section-label">
                       {section.label}
                     </div>
@@ -1000,6 +905,18 @@ export default function Sidebar() {
                         <NavItem key={item.id} item={item} parentId={section.id} />
                       ))}
                     </div>
+                    
+                    {/* Admin-only overlay for Tools & Utilities section */}
+                    {section.id === 'tools' && !isAdmin && (
+                      <div className="absolute inset-0 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm rounded-md flex items-center justify-center z-10">
+                        <div className="text-center px-4">
+                          <Lock className="h-5 w-5 mx-auto mb-2 text-gray-600 dark:text-gray-400" />
+                          <p className="text-xs font-medium text-gray-700 dark:text-gray-300">
+                            Admin access only
+                          </p>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>
@@ -1042,20 +959,18 @@ export default function Sidebar() {
           <div className="h-16 px-3 flex items-center border-b border-gray-200 dark:border-[#1F1F23]">
             {showText ? (
               <Link
-                to="https://cmsfullform.com/"
-                target="_blank"
-                rel="noopener noreferrer"
+                to="/"
                 className="flex items-center gap-3 w-full"
               >
                 <img
-                  src="https://cmsfullform.com/themes/cmsfullform/Backend/Assets/favicon/apple-icon-60x60.png"
+                  src="/src/assets/rlogo.png"
                   alt="Rasap Admin"
                   width={32}
                   height={32}
                   className="flex-shrink-0 hidden dark:block"
                 />
                 <img
-                  src="https://cmsfullform.com/themes/cmsfullform/Backend/Assets/favicon/apple-icon-60x60.png"
+                  src="/src/assets/rlogo.png"
                   alt="Rasap Admin"
                   width={32}
                   height={32}
@@ -1068,14 +983,14 @@ export default function Sidebar() {
             ) : (
               <div className="flex justify-center w-full">
                 <img
-                  src="https://cmsfullform.com/themes/cmsfullform/Backend/Assets/favicon/apple-icon-60x60.png"
+                  src="/src/assets/rlogo.png"
                   alt="Rasap Admin"
                   width={32}
                   height={32}
                   className="flex-shrink-0 hidden dark:block"
                 />
                 <img
-                  src="https://cmsfullform.com/themes/cmsfullform/Backend/Assets/favicon/apple-icon-60x60.png"
+                  src="/src/assets/rlogo.png"
                   alt="Rasap Admin"
                   width={32}
                   height={32}
@@ -1093,8 +1008,8 @@ export default function Sidebar() {
             }}
           >
             <div className="space-y-6">
-              {menuData.map((section) => (
-                <div key={section.id}>
+              {dynamicMenuData.map((section) => (
+                <div key={section.id} className="relative">
                   {showText && (
                     <div className="px-3 mb-2 text-xs font-semibold uppercase tracking-wider sidebar-section-label transition-opacity duration-200">
                       {section.label}
@@ -1105,6 +1020,18 @@ export default function Sidebar() {
                       <NavItem key={item.id} item={item} parentId={section.id} />
                     ))}
                   </div>
+                  
+                  {/* Admin-only overlay for Tools & Utilities section */}
+                  {section.id === 'tools' && !isAdmin && (
+                    <div className="absolute inset-0 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm rounded-md flex items-center justify-center z-10">
+                      <div className="text-center px-4">
+                        <Lock className="h-5 w-5 mx-auto mb-2 text-gray-600 dark:text-gray-400" />
+                        <p className="text-xs font-medium text-gray-700 dark:text-gray-300">
+                          Admin access only
+                        </p>
+                      </div>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

@@ -1,4 +1,4 @@
-import { Menu, Search, Bell, Settings, User, ChevronDown, Home } from "lucide-react"
+import { Menu, Search, Bell, Settings, User, ChevronDown, Home, LogOut } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -12,9 +12,20 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { ThemeToggle } from "../theme-toggle"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
+import { useAppSelector, useAppDispatch } from "@/store/hooks"
+import { logout, ROLE_DISPLAY_NAMES } from "@/store/slices/authSlice"
 
 export default function TopNav() {
+  const navigate = useNavigate()
+  const dispatch = useAppDispatch()
+  const user = useAppSelector((state) => state.auth.user)
+  
+  const handleLogout = () => {
+    dispatch(logout())
+    navigate('/auth/login')
+  }
+  
   const handleMenuToggle = () => {
     if (typeof window !== "undefined" && (window as any).toggleMenuState) {
       ;(window as any).toggleMenuState()
@@ -99,14 +110,16 @@ export default function TopNav() {
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="flex items-center space-x-2 p-2">
               <Avatar className="h-8 w-8">
-                <AvatarImage src="/placeholder.svg?height=32&width=32" alt="User" />
-                <AvatarFallback>
-                  <User className="h-4 w-4" />
+                <AvatarImage src="/placeholder.svg?height=32&width=32" alt={user?.fullName || 'User'} />
+                <AvatarFallback className="bg-[#CA2A2A] text-white">
+                  {user?.fullName?.split(' ').map(n => n[0]).join('').toUpperCase() || 'U'}
                 </AvatarFallback>
               </Avatar>
               <div className="hidden lg:flex flex-col items-start">
-                <span className="text-sm font-medium text-gray-900 dark:text-white">John Doe</span>
-                <span className="text-xs text-gray-500 dark:text-gray-400">Administrator</span>
+                <span className="text-sm font-medium text-gray-900 dark:text-white">{user?.fullName || 'User'}</span>
+                <span className="text-xs text-gray-500 dark:text-gray-400">
+                  {user?.role ? ROLE_DISPLAY_NAMES[user.role] : 'User'}
+                </span>
               </div>
               <ChevronDown className="hidden lg:block h-4 w-4 text-gray-500" />
             </Button>
@@ -114,16 +127,19 @@ export default function TopNav() {
           <DropdownMenuContent align="end" className="w-56">
             <DropdownMenuLabel>My Account</DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={() => navigate('/profile')}>
               <User className="mr-2 h-4 w-4" />
               Profile
             </DropdownMenuItem>
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={() => navigate('/settings')}>
               <Settings className="mr-2 h-4 w-4" />
               Settings
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem className="text-[#CA2A2A]">Sign out</DropdownMenuItem>
+            <DropdownMenuItem className="text-[#CA2A2A]" onClick={handleLogout}>
+              <LogOut className="mr-2 h-4 w-4" />
+              Sign out
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>

@@ -10,9 +10,11 @@ export function AuthBrandSection() {
       <div className="relative z-10 flex flex-col justify-center px-12 py-16 text-white">
         <div className="mb-8">
           <div className="flex items-center mb-6">
-            <div className="w-12 h-12 bg-[#CA2A2A] rounded-lg flex items-center justify-center mr-4">
-              <span className="text-white font-bold text-xl">R</span>
-            </div>
+            <img
+              src="/src/assets/rlogo.png"
+              alt="Rasap Admin"
+              className="w-12 h-12 rounded-lg mr-4"
+            />
             <h1 className="text-2xl font-bold">Rasap Admin</h1>
           </div>
           <h2 className="text-2xl font-bold mb-6 leading-tight">Powerful Content Management System</h2>

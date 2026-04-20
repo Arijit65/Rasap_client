@@ -1,13 +1,19 @@
 import { configureStore } from '@reduxjs/toolkit'
 import authReducer from './slices/authSlice'
-import onboardingReducer from './slices/onboardingSlice'
-import smoReducer from './slices/smoSlice'
+import usersReducer from './slices/usersSlice'
+import customTablesReducer from './slices/customTablesSlice'
+import dynamicDataReducer from './slices/dynamicDataSlice'
+import toastReducer from './slices/toastSlice'
+import projectReducer from './slices/projectSlice'
 
 export const store = configureStore({
   reducer: {
     auth: authReducer,
-    onboarding: onboardingReducer,
-    smo: smoReducer,
+    users: usersReducer,
+    customTables: customTablesReducer,
+    dynamicData: dynamicDataReducer,
+    toast: toastReducer,
+    projects: projectReducer,
   },
 })
 
